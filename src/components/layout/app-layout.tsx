@@ -33,11 +33,25 @@ import { SidebarNav, type NavItem } from './sidebar-nav';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 
-
 const navItems: NavItem[] = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/account', label: 'Account', icon: UserCog },
 ];
+
+const mockUser = {
+  name: 'Alex Doe',
+  email: 'alex.doe@example.com',
+  avatarUrl: 'https://placehold.co/40x40.png', // Using a placeholder
+};
+
+const getInitials = (name: string) => {
+  if (!name) return 'UA';
+  const initials = name
+    .split(' ')
+    .map((n) => n[0])
+    .join('');
+  return initials.toUpperCase() || 'UA';
+};
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const { toast } = useToast();
@@ -86,13 +100,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="relative h-8 w-8 rounded-full">
                   <Avatar className="h-8 w-8">
-                    <AvatarImage src="https://placehold.co/40x40.png" alt="User Avatar" data-ai-hint="user avatar" />
-                    <AvatarFallback>UA</AvatarFallback>
+                    <AvatarImage src={mockUser.avatarUrl} alt={`${mockUser.name}'s Avatar`} data-ai-hint="user avatar" />
+                    <AvatarFallback>{getInitials(mockUser.name)}</AvatarFallback>
                   </Avatar>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                <DropdownMenuLabel>{mockUser.name}</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
                   <Link href="/account">

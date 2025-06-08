@@ -9,6 +9,11 @@ import { useToast } from '@/hooks/use-toast';
 import { Mail, Phone, Save, Link as LinkIcon, LogOut } from 'lucide-react';
 import { useState } from 'react';
 
+const mockUser = { // Using the same mock user as in AppLayout for consistency
+  name: 'Alex Doe',
+  email: 'alex.doe@example.com',
+};
+
 export default function AccountPage() {
   const { toast } = useToast();
   const [isGmailConnected, setIsGmailConnected] = useState(true); // Mock state
@@ -42,7 +47,7 @@ export default function AccountPage() {
   return (
     <div className="space-y-8 max-w-3xl mx-auto">
       <header>
-        <h1 className="text-3xl font-bold font-headline text-foreground">Account Management</h1>
+        <h1 className="text-3xl font-bold font-headline text-foreground">{mockUser.name}'s Account</h1>
         <p className="text-muted-foreground">Manage your connected services and preferences.</p>
       </header>
 
@@ -58,7 +63,7 @@ export default function AccountPage() {
           {isGmailConnected ? (
             <div className="flex items-center justify-between p-4 bg-secondary/50 rounded-md">
               <div>
-                <p className="font-medium text-foreground">Connected as: user@example.com</p>
+                <p className="font-medium text-foreground">Connected as: {mockUser.email}</p>
                 <p className="text-sm text-green-600">Actively syncing emails.</p>
               </div>
               <Button variant="destructive" onClick={handleGmailDisconnect}>

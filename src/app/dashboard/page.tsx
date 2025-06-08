@@ -9,6 +9,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Skeleton } from '@/components/ui/skeleton';
 import { Search, Filter } from 'lucide-react';
 
+const mockUser = { // Using the same mock user as in AppLayout for consistency
+  name: 'Alex Doe',
+  email: 'alex.doe@example.com',
+};
+
 export default function DashboardPage() {
   const [summaries, setSummaries] = useState<EmailSummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -37,7 +42,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-        <h1 className="text-3xl font-bold font-headline text-foreground">Your Email Summaries</h1>
+        <h1 className="text-3xl font-bold font-headline text-foreground">{mockUser.name}'s Email Summaries</h1>
         <div className="flex items-center gap-2 w-full sm:w-auto">
           <div className="relative w-full sm:w-64">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
