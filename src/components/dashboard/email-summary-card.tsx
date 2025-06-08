@@ -6,8 +6,10 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
-import { MessageSquare, Bot, CheckCircle, Send } from 'lucide-react';
+import { MessageSquare, Bot, CheckCircle, Send, AlertTriangle } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
+import { sendWhatsAppMessage } from '@/ai/flows/send-whatsapp-message-flow'; // Import the new flow
+import { useState } from 'react';
 
 interface EmailSummaryCardProps {
   email: EmailSummary;
@@ -16,13 +18,58 @@ interface EmailSummaryCardProps {
 export default function EmailSummaryCard({ email }: EmailSummaryCardProps) {
   const { toast } = useToast();
   const IconComponent = email.icon;
+  const [isSending, setIsSending] = useState(false);
 
-  const handleSendToWhatsApp = () => {
-    toast({
-      title: 'Sent to WhatsApp!',
-      description: `Summary for "${email.subject}" sent.`,
-      action: <CheckCircle className="text-green-500" />,
-    });
+  const handleSendToWhatsApp = async () => {
+    setIsSending(true);
+    // In a real app, retrieve the saved WhatsApp number for the user.
+    // For this prototype, we'll use a placeholder.
+    const userWhatsAppNumber = '+12345678900'; // Placeholder
+
+    if (!userWhatsAppNumber) {
+      toast({
+        title: 'WhatsApp Number Missing',
+        description: 'Please set your WhatsApp number in Account Settings.',
+        variant: 'destructive',
+        action: <AlertTriangle className="text-yellow-500" />,
+      });
+      setIsSending(false);
+      return;
+    }
+
+    const messageToSend = `Summary for "${email.subject}":\n${email.summaryText}${email.suggestedReplyText ? `\n\nSuggested Reply: ${email.suggestedReplyText}` : ''}`;
+
+    try {
+      const result = await sendWhatsAppMessage({
+        recipientPhoneNumber: userWhatsAppNumber,
+        messageContent: messageToSend,
+      });
+
+      if (result.success) {
+        toast({
+          title: 'Sent to WhatsApp!',
+          description: `Summary for "${email.subject}" sent. (ID: ${result.messageId})`,
+          action: <CheckCircle className="text-green-500" />,
+        });
+      } else {
+        toast({
+          title: 'Failed to Send',
+          description: result.error || 'Could not send message to WhatsApp.',
+          variant: 'destructive',
+          action: <AlertTriangle className="text-red-500" />,
+        });
+      }
+    } catch (error) {
+      console.error('Error sending to WhatsApp:', error);
+      toast({
+        title: 'Error',
+        description: 'An unexpected error occurred while sending to WhatsApp.',
+        variant: 'destructive',
+        action: <AlertTriangle className="text-red-500" />,
+      });
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -61,9 +108,25 @@ export default function EmailSummaryCard({ email }: EmailSummaryCardProps) {
         )}
       </CardContent>
       <CardFooter className="pt-4">
-        <Button onClick={handleSendToWhatsApp} className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
-          <Send className="mr-2 h-4 w-4" />
-          Send to WhatsApp
+        <Button 
+          onClick={handleSendToWhatsApp} 
+          className="w-full bg-accent hover:bg-accent/90 text-accent-foreground"
+          disabled={isSending}
+        >
+          {isSending ? (
+            <>
+              <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              Sending...
+            </>
+          ) : (
+            <>
+              <Send className="mr-2 h-4 w-4" />
+              Send to WhatsApp
+            </>
+          )}
         </Button>
       </CardFooter>
     </Card>
