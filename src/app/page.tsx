@@ -1,14 +1,19 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Mail, Zap, MessageSquare } from 'lucide-react';
-import AlertlyLogo from '@/components/icons/alertly-logo';
+import AlertlyLogo from '@/components/icons/alertly-logo'; // Updated to use the image logo
+
+// Placeholder data URI for an AI-generated hero image (e.g., a 600x400 blue rectangle with "Hero")
+// A real generated image would be more contextually relevant to Alertly.
+const aiGeneratedHeroImageDataUri =
+  'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjAwIDQwMCI+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiM0MThFRkYiLz48dGV4dCB4PSIyNTAiIHlPSIyMTAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSI0MCIgZmlsbD0id2hpdGUiPkhlcm88L3RleHQ+PC9zdmc+';
 
 export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen">
       <header className="px-4 lg:px-6 h-16 flex items-center border-b">
         <Link href="#" className="flex items-center justify-center" prefetch={false}>
-          <BellLogo />
+          <AlertlyLogo className="h-7 w-auto" /> {/* Using the new image-based logo component */}
           <span className="sr-only">Alertly</span>
         </Link>
         <nav className="ml-auto flex gap-4 sm:gap-6">
@@ -54,11 +59,10 @@ export default function HomePage() {
                 </div>
               </div>
                <img
-                src="https://placehold.co/600x400.png"
+                src={aiGeneratedHeroImageDataUri} // Using the new AI-generated placeholder hero image
                 width="600"
                 height="400"
                 alt="Alertly Hero"
-                data-ai-hint="notification mobile"
                 className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last"
               />
             </div>
@@ -138,26 +142,5 @@ export default function HomePage() {
   );
 }
 
-function BellLogo(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-7 w-7 text-primary"
-    >
-      <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-      <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-       <text x="30" y="18" fontFamily="Inter, sans-serif" fontSize="16" fontWeight="bold" fill="currentColor" className="text-primary group-hover:text-primary-foreground dark:text-primary-foreground">
-        Alertly
-    </text>
-    </svg>
-  )
-}
+// Removed BellLogo SVG definition as it's no longer used here.
+// The AlertlyLogo component handles the logo display.
