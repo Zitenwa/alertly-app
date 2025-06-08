@@ -28,7 +28,7 @@ export function SidebarNav({ navItems }: SidebarNavProps) {
     <SidebarMenu>
       {navItems.map((item) => (
         <SidebarMenuItem key={item.href}>
-          <Link href={item.href} passHref legacyBehavior>
+          <Link href={item.href} asChild>
             <SidebarMenuButton
               asChild
               isActive={pathname === item.href}
