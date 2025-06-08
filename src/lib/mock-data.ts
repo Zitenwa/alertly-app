@@ -1,0 +1,58 @@
+import type { EmailSummary, EmailCategory } from '@/types';
+import { Landmark, Briefcase, Truck, Mail } from 'lucide-react';
+
+export const mockEmailSummaries: EmailSummary[] = [
+  {
+    id: '1',
+    category: 'bank',
+    icon: Landmark,
+    sender: 'Secure Bank Inc.',
+    subject: 'Important Account Update: Security Alert',
+    summaryText: 'Unusual login attempt detected on your account from a new device. Please review your recent activity immediately.',
+    suggestedReplyText: 'Thanks for the alert. I will check my account activity now.',
+    timestamp: '2024-07-28T10:30:00Z',
+    isRead: false,
+  },
+  {
+    id: '2',
+    category: 'job',
+    icon: Briefcase,
+    sender: 'Tech Solutions Ltd.',
+    subject: 'Interview Invitation - Senior Developer Role',
+    summaryText: 'We were impressed with your application and would like to invite you for an interview on August 5th at 2 PM. Please confirm your availability.',
+    suggestedReplyText: 'Thank you for the invitation! I am available on August 5th at 2 PM and look forward to it.',
+    timestamp: '2024-07-28T09:15:00Z',
+    isRead: true,
+  },
+  {
+    id: '3',
+    category: 'delivery',
+    icon: Truck,
+    sender: 'Swift Couriers',
+    subject: 'Your Package #S12345 is Out for Delivery',
+    summaryText: 'Your package containing "Wireless Headphones" is scheduled for delivery today between 1 PM - 4 PM. Track its progress online.',
+    timestamp: '2024-07-27T14:05:00Z',
+    isRead: false,
+  },
+  {
+    id: '4',
+    category: 'other',
+    icon: Mail,
+    sender: 'Newsletter Weekly',
+    subject: 'Your Weekly Tech Roundup!',
+    summaryText: 'This week: AI advancements, new gadgets, and coding tips. Dive in for the latest news and insights from the tech world.',
+    timestamp: '2024-07-26T18:00:00Z',
+    isRead: true,
+  },
+   {
+    id: '5',
+    category: 'bank',
+    icon: Landmark,
+    sender: 'MyBank Credit Services',
+    subject: 'Your monthly statement is ready',
+    summaryText: 'Your credit card statement for July is now available. Your minimum payment is due by August 15th.',
+    suggestedReplyText: 'Noted, thank you.',
+    timestamp: '2024-07-25T11:00:00Z',
+    isRead: false,
+  },
+];
