@@ -1,3 +1,4 @@
+
 'use client';
 
 import type React from 'react';
@@ -32,6 +33,7 @@ import AlertlyLogo from '@/components/icons/alertly-logo';
 import { SidebarNav, type NavItem } from './sidebar-nav';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
+import { ThemeToggle } from './theme-toggle'; // Added ThemeToggle import
 
 const navItems: NavItem[] = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -41,7 +43,7 @@ const navItems: NavItem[] = [
 const mockUser = {
   name: 'Alex Doe',
   email: 'alex.doe@example.com',
-  avatarUrl: 'https://placehold.co/40x40.png', // Using a placeholder
+  avatarUrl: 'https://placehold.co/40x40.png',
 };
 
 const getInitials = (name: string) => {
@@ -58,7 +60,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
 
   const handleLogout = () => {
-    // In a real app, you'd clear tokens/session here
     toast({
       title: "Logged Out",
       description: "You have been successfully logged out.",
@@ -90,9 +91,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-background/80 backdrop-blur-sm px-4 md:px-6">
           <div className="flex items-center gap-4">
              <SidebarTrigger className="md:hidden" />
-             {/* <h1 className="text-lg font-semibold text-foreground">Alertly</h1> */}
           </div>
           <div className="flex items-center gap-4">
+            <ThemeToggle /> {/* Added ThemeToggle component here */}
             <Button variant="ghost" size="icon" aria-label="Notifications">
               <Bell className="h-5 w-5" />
             </Button>
