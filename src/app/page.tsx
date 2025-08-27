@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Mail, Zap, MessageSquare } from 'lucide-react';
+import { Mail, Zap, MessageSquare, Briefcase, BellRing, Smartphone } from 'lucide-react';
 import AlertlyLogo from '@/components/icons/alertly-logo'; // Updated to use the image logo
 
 // Placeholder data URI for an AI-generated hero image (e.g., a 600x400 blue rectangle with "Hero")
@@ -43,16 +43,16 @@ export default function HomePage() {
               <div className="flex flex-col justify-center space-y-4">
                 <div className="space-y-2">
                    <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">
-                    Never Miss an Important Email Again
+                    Take Control of Your Finances
                   </h1>
                   <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                    Alertly connects to your Gmail, extracts crucial transactional emails, summarizes them, and sends smart alerts to your WhatsApp.
+                    Alertly categorizes your transactions, provides spending summaries, and sends proactive alerts to your WhatsApp, helping you stay on top of your money.
                   </p>
                 </div>
                 <div className="flex flex-col gap-2 min-[400px]:flex-row">
                   <Link href="/dashboard" passHref>
                     <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
-                      Connect Gmail & Get Started
+                      Connect Your Accounts & Get Started
                       <Mail className="ml-2 h-5 w-5" />
                     </Button>
                   </Link>
@@ -64,6 +64,7 @@ export default function HomePage() {
                 height="400"
                 alt="Alertly Hero"
                 className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last"
+                data-ai-hint="financial dashboard"
               />
             </div>
           </div>
@@ -74,32 +75,32 @@ export default function HomePage() {
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
                 <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm text-muted-foreground">Key Features</div>
-                <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-5xl">Streamline Your Email Workflow</h2>
+                <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-5xl">Your Financial Co-Pilot</h2>
                 <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  Alertly provides powerful features to help you stay on top of your important emails without the clutter.
+                  Alertly provides powerful features to help you manage your finances intelligently and effortlessly.
                 </p>
               </div>
             </div>
             <div className="mx-auto grid max-w-5xl items-center gap-6 py-12 lg:grid-cols-3 lg:gap-12">
               <div className="grid gap-1 p-6 rounded-lg border bg-card shadow-sm">
-                <Zap className="h-8 w-8 text-primary" />
-                <h3 className="text-xl font-bold font-headline">Smart Filtering</h3>
+                <Briefcase className="h-8 w-8 text-primary" />
+                <h3 className="text-xl font-bold font-headline">Smart Categorization</h3>
                 <p className="text-sm text-muted-foreground">
-                  Automatically identifies important emails like bank alerts, job offers, and delivery notifications.
+                  Automatically organizes transactions into clear categories like income, bills, and purchases. Get daily or weekly spending summaries.
                 </p>
               </div>
               <div className="grid gap-1 p-6 rounded-lg border bg-card shadow-sm">
-                <MessageSquare className="h-8 w-8 text-primary" />
-                <h3 className="text-xl font-bold font-headline">AI Summarization & Replies</h3>
+                <BellRing className="h-8 w-8 text-primary" />
+                <h3 className="text-xl font-bold font-headline">Proactive Alerts</h3>
                 <p className="text-sm text-muted-foreground">
-                  Get concise summaries and AI-suggested replies delivered straight to your WhatsApp.
+                  Receive warnings for low balances, unusual activity, and high spending trends. Get savings tips and discounts via Giddy Deals.
                 </p>
               </div>
               <div className="grid gap-1 p-6 rounded-lg border bg-card shadow-sm">
-                <Mail className="h-8 w-8 text-primary" />
-                <h3 className="text-xl font-bold font-headline">Secure Gmail Integration</h3>
+                <Smartphone className="h-8 w-8 text-primary" />
+                <h3 className="text-xl font-bold font-headline">Multi-Channel Access</h3>
                 <p className="text-sm text-muted-foreground">
-                  Connect your Gmail account securely using OAuth. Your data privacy is our priority.
+                  Get updates delivered seamlessly across WhatsApp, SMS, and periodic email digests. Stay informed on your favorite platform.
                 </p>
               </div>
             </div>
